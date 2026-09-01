@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>À propos & Contact – AMYRA Shop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root{--jaune:#C8962A;--fuchsia:#8B6914;--orange:#A07020;--noir:#111;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Nunito',sans-serif;background:#fff;overflow-x:hidden;}
+    .topbar{background:#1A1A1A;color:var(--jaune);font-size:12px;font-weight:800;text-align:center;padding:8px 16px;}
+    nav{background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.08);position:sticky;top:0;z-index:1000;}
+    .logo-text{font-family:'Playfair Display',serif;font-weight:900;font-size:1.3rem;color:#111;line-height:1.1;}
+    .logo-sub{font-size:9px;letter-spacing:3px;color:#999;font-weight:700;}
+    .nav-link{font-weight:700;font-size:14px;color:#333;text-decoration:none;transition:color .2s;}
+    .nav-link:hover,.nav-link.active{color:var(--jaune);}
+    .badge{background:var(--jaune);color:#fff;font-size:9px;font-weight:900;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:absolute;top:-7px;right:-7px;}
+
+    /* LOGO IMAGE */
+    .logo-img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--jaune);}
+
+    /* NAV RESPONSIVE */
+    .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;}
+    .nav-links-desktop{display:flex;gap:40px;}
+    @media(max-width:768px){
+      nav{padding:10px 16px !important;}
+      .nav-links-desktop{display:none !important;}
+      .nav-inner{flex-wrap:wrap;}
+      #mob{padding:12px 16px 8px !important;}
+      .page-hdr-about,.page-hdr-contact{padding:24px 16px !important;}
+      section{padding-left:16px !important;padding-right:16px !important;}
+      .about-grid{grid-template-columns:1fr !important;}
+      .about-img-grid{grid-template-columns:1fr 1fr !important;grid-template-rows:160px 160px !important;}
+      .about-img-grid > div:first-child{grid-row:span 1 !important;}
+      .stats-grid{grid-template-columns:1fr 1fr !important;}
+      .contact-grid{grid-template-columns:1fr !important;}
+      .footer-grid{grid-template-columns:1fr 1fr !important;gap:24px !important;}
+      .cta-section{padding:28px 20px !important;}
+      footer{padding:32px 16px 20px !important;}
+    }
+    @media(max-width:480px){
+      .stats-grid{grid-template-columns:1fr 1fr !important;}
+      .footer-grid{grid-template-columns:1fr !important;}
+      .form-2col{grid-template-columns:1fr !important;}
+    }
+
+    /* PAGE HEADERS */
+    .page-hdr-about{background:linear-gradient(110deg,#1A1A1A,#3D2E00 60%,var(--jaune));padding:36px 40px;position:relative;overflow:hidden;}
+    .page-hdr-about::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=1400&q=30') center/cover;opacity:.12;}
+    .page-hdr-contact{background:linear-gradient(110deg,#3D2E00,#1A1A1A 60%,var(--jaune));padding:36px 40px;position:relative;overflow:hidden;}
+    .page-hdr-contact::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1400&q=30') center/cover;opacity:.12;}
+
+    /* ABOUT SECTION */
+    .about-card{background:#fff;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.08);}
+
+    /* STATS */
+    .stat-card{background:#fff;border-radius:14px;box-shadow:0 3px 16px rgba(0,0,0,.08);padding:24px;text-align:center;transition:transform .3s;}
+    .stat-card:hover{transform:translateY(-4px);}
+
+    /* CONTACT INFO */
+    .contact-card{background:#fff;border-radius:14px;box-shadow:0 3px 16px rgba(0,0,0,.08);padding:20px;transition:transform .3s;}
+    .contact-card:hover{transform:translateY(-3px);}
+
+    /* FORM */
+    .form-input{width:100%;border:2px solid #e5e7eb;border-radius:10px;padding:11px 14px;font-size:14px;font-family:'Nunito',sans-serif;font-weight:600;color:#333;outline:none;transition:border-color .2s;}
+    .form-input:focus{border-color:var(--jaune);}
+    .form-label{font-size:12px;font-weight:800;color:#666;margin-bottom:5px;display:block;}
+    .btn-send{background:#1A1A1A;color:var(--jaune);font-weight:900;padding:13px 28px;border-radius:8px;font-size:14px;display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;transition:all .25s;font-family:'Nunito',sans-serif;width:100%;justify-content:center;}
+    .btn-send:hover{background:#3D2E00;}
+    .btn-wa-big{background:#25D366;color:#fff;font-weight:900;padding:14px 28px;border-radius:50px;font-size:15px;display:inline-flex;align-items:center;gap:10px;text-decoration:none;transition:all .25s;}
+    .btn-wa-big:hover{background:#1da851;transform:translateY(-2px);}
+
+    /* FAQ */
+    .faq-item{background:#fff;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.06);overflow:hidden;margin-bottom:10px;}
+    .faq-q{padding:16px 18px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:14px;color:#222;transition:background .2s;}
+    .faq-q:hover{background:#fdf8ee;}
+    .faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;font-size:13px;color:#666;line-height:1.7;padding:0 18px;}
+    .faq-a.open{max-height:180px;padding:0 18px 16px;}
+    .faq-icon{color:var(--jaune);transition:transform .3s;font-size:14px;}
+    .faq-icon.open{transform:rotate(45deg);}
+
+    /* SLBL / STITLE */
+    .slbl{font-size:11px;font-weight:900;letter-spacing:3px;color:var(--jaune);text-transform:uppercase;}
+    .stitle{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:900;color:#111;}
+    .sline{width:50px;height:4px;border-radius:4px;background:linear-gradient(90deg,#1A1A1A,var(--jaune));}
+
+    /* SUCCESS */
+    .success-msg{display:none;background:#d1fae5;border:2px solid #6ee7b7;border-radius:10px;padding:14px;color:#065f46;font-weight:700;text-align:center;margin-bottom:14px;}
+
+    /* WA FLOAT */
+    .waf{position:fixed;bottom:24px;right:24px;z-index:9999;width:54px;height:54px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;box-shadow:0 6px 28px rgba(37,211,102,.5);text-decoration:none;animation:wap 2.2s infinite;}
+    @keyframes wap{0%,100%{box-shadow:0 6px 28px rgba(37,211,102,.5)}50%{box-shadow:0 8px 40px rgba(37,211,102,.8)}}
+    footer{background:#111;color:#888;}
+    .fl{color:#888;font-size:13px;text-decoration:none;display:block;margin-bottom:5px;transition:color .2s;}
+    .fl:hover{color:var(--jaune);}
+    .sc{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;transition:all .2s;}
+    .sc:hover{background:var(--jaune);}
+    .rv{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;}
+    .rv.in{opacity:1;transform:none;}
+    ::-webkit-scrollbar{width:5px;}
+    ::-webkit-scrollbar-thumb{background:var(--jaune);border-radius:10px;}
+  </style>
+</head>
+<body>
+
+<div class="topbar">🚚 Livraison rapide partout en Côte d'Ivoire 🛵</div>
+
+<!-- NAV -->
+<nav style="padding:10px 40px;">
+  <div class="nav-inner">
+    <a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+      <!-- ✅ LOGO IMAGE — remplace le src par le chemin de ton logo -->
+      <img src="https://i.postimg.cc/76s54gkL/logo-Amyrashop.jpg" alt="AMYRA Shop" class="logo-img"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+      <!-- Fallback texte si le logo ne charge pas -->
+      <div style="width:42px;height:42px;background:#111;border-radius:50%;border:2px solid var(--jaune);display:none;align-items:center;justify-content:center;flex-shrink:0;">
+        <i class="fas fa-crown" style="color:var(--jaune);font-size:14px;"></i>
+      </div>
+      <div><div class="logo-text">AMYRA</div><div class="logo-sub">Shop</div></div>
+    </a>
+    <div class="nav-links-desktop hidden md:flex" style="gap:40px;">
+      <a href="index.html" class="nav-link">Accueil</a>
+      <a href="catalogue.html" class="nav-link">Tous les produits</a>
+      <a href="apropos.html" class="nav-link active">À propos & Contact</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:16px;">
+      <button style="background:none;border:none;cursor:pointer;font-size:18px;color:#555;"><i class="fas fa-search"></i></button>
+      <a href="catalogue.html" style="position:relative;"><i class="far fa-heart" style="font-size:18px;color:#555;"></i><span class="badge" id="wc">0</span></a>
+      <a href="catalogue.html" style="position:relative;"><i class="fas fa-shopping-bag" style="font-size:18px;color:#555;"></i><span class="badge">0</span></a>
+      <button onclick="document.getElementById('mob').classList.toggle('hidden')" class="md:hidden" style="background:none;border:none;cursor:pointer;font-size:18px;color:#555;"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+  <div id="mob" class="hidden" style="padding:14px 40px 10px;border-top:1px solid #f2f2f2;margin-top:8px;">
+    <a href="index.html" style="display:block;padding:8px 0;font-weight:700;color:#333;text-decoration:none;">Accueil</a>
+    <a href="catalogue.html" style="display:block;padding:8px 0;font-weight:700;color:#333;text-decoration:none;">Tous les produits</a>
+    <a href="apropos.html" style="display:block;padding:8px 0;font-weight:700;color:var(--jaune);text-decoration:none;">À propos & Contact</a>
+  </div>
+</nav>
+
+<!-- ═══════ À PROPOS HEADER ═══════ -->
+<div class="page-hdr-about">
+  <div style="position:relative;z-index:1;max-width:1200px;margin:0 auto;">
+    <div style="font-size:12px;color:rgba(255,255,255,.7);margin-bottom:4px;"><a href="index.html" style="color:rgba(255,255,255,.7);text-decoration:none;">Accueil</a> › À propos</div>
+    <h1 style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:#fff;">À PROPOS</h1>
+  </div>
+</div>
+
+<!-- ═══════ À PROPOS CONTENT ═══════ -->
+<section style="padding:48px 40px;background:#fff;">
+  <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:center;" class="rv about-grid">
+    <!-- Image collage -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:220px 220px;gap:12px;" class="about-img-grid">
+      <div style="border-radius:16px;overflow:hidden;grid-row:span 2;">
+        <img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=500&q=80" alt="Shopping" style="width:100%;height:100%;object-fit:cover;"/>
+      </div>
+      <div style="border-radius:16px;overflow:hidden;">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400&q=80" alt="Fashion" style="width:100%;height:100%;object-fit:cover;"/>
+      </div>
+      <div style="border-radius:16px;overflow:hidden;">
+        <img src="https://images.unsplash.com/photo-1609505848912-b7c3b8b4beda?w=400&q=80" alt="Style" style="width:100%;height:100%;object-fit:cover;"/>
+      </div>
+    </div>
+    <!-- Text -->
+    <div>
+      <div class="slbl">QUI SOMMES-NOUS ?</div>
+      <h2 class="stitle" style="margin-top:6px;">AMYRA Shop, votre destination mode et lifestyle</h2>
+      <div class="sline" style="margin:10px 0 16px;"></div>
+      <p style="color:#666;font-size:15px;line-height:1.8;margin-bottom:14px;">
+        Nous sélectionnons avec soin des articles tendance et de qualité pour sublimer votre style au quotidien. Notre mission est de vous offrir le meilleur rapport qualité-prix avec un service client exceptionnel.
+      </p>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px;">
+        <div style="display:flex;align-items:center;gap:10px;"><div style="width:22px;height:22px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-check" style="color:#fff;font-size:10px;"></i></div><span style="font-weight:700;color:#444;font-size:14px;">Produits de qualité sélectionnés avec soin</span></div>
+        <div style="display:flex;align-items:center;gap:10px;"><div style="width:22px;height:22px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-check" style="color:#fff;font-size:10px;"></i></div><span style="font-weight:700;color:#444;font-size:14px;">Meilleurs prix garantis</span></div>
+        <div style="display:flex;align-items:center;gap:10px;"><div style="width:22px;height:22px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-check" style="color:#fff;font-size:10px;"></i></div><span style="font-weight:700;color:#444;font-size:14px;">Satisfaction client assurée</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ STATS ═══════ -->
+<section style="padding:32px 40px 48px;background:#fafafa;">
+  <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;" class="rv stats-grid">
+    <div class="stat-card" style="border-top:4px solid var(--jaune);">
+      <div style="font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:900;color:var(--jaune);">500+</div>
+      <div style="font-weight:700;color:#888;font-size:13px;margin-top:4px;">Produits disponibles</div>
+      <div style="font-size:28px;margin-top:8px;">🛍️</div>
+    </div>
+    <div class="stat-card" style="border-top:4px solid #1A1A1A;">
+      <div style="font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:900;color:#1A1A1A;">1000+</div>
+      <div style="font-weight:700;color:#888;font-size:13px;margin-top:4px;">Clients satisfaits</div>
+      <div style="font-size:28px;margin-top:8px;">😊</div>
+    </div>
+    <div class="stat-card" style="border-top:4px solid var(--orange);">
+      <div style="font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:900;color:var(--orange);">100%</div>
+      <div style="font-weight:700;color:#888;font-size:13px;margin-top:4px;">Satisfaction garantie</div>
+      <div style="font-size:28px;margin-top:8px;">⭐</div>
+    </div>
+    <div class="stat-card" style="border-top:4px solid #25D366;">
+      <div style="font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:900;color:#25D366;">24/7</div>
+      <div style="font-weight:700;color:#888;font-size:13px;margin-top:4px;">Service client</div>
+      <div style="font-size:28px;margin-top:8px;">💬</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CONTACT HEADER ═══════ -->
+<div class="page-hdr-contact" style="margin-top:0;">
+  <div style="position:relative;z-index:1;max-width:1200px;margin:0 auto;">
+    <div style="font-size:12px;color:rgba(255,255,255,.7);margin-bottom:4px;"><a href="index.html" style="color:rgba(255,255,255,.7);text-decoration:none;">Accueil</a> › Contact</div>
+    <h1 style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:#fff;">CONTACTEZ-NOUS</h1>
+  </div>
+</div>
+
+<!-- ═══════ CONTACT CONTENT ═══════ -->
+<section style="padding:48px 40px;background:#fff;" id="contact">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;" class="contact-grid">
+
+      <!-- LEFT: Info + image -->
+      <div class="rv">
+        <div class="slbl">PARLONS ENSEMBLE</div>
+        <h2 class="stitle" style="margin-top:6px;">Nous sommes là pour vous aider !</h2>
+        <div class="sline" style="margin:10px 0 20px;"></div>
+
+        <!-- Photo contact -->
+        <div style="border-radius:16px;overflow:hidden;height:220px;margin-bottom:24px;position:relative;">
+          <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=700&q=80" alt="Customer service" style="width:100%;height:100%;object-fit:cover;object-position:top;"/>
+          <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(17,17,17,.7));"></div>
+          <div style="position:absolute;bottom:16px;left:16px;color:#fff;">
+            <div style="font-weight:900;font-size:15px;">À votre service 7j/7</div>
+            <div style="font-size:13px;opacity:.8;">Réponse rapide sur WhatsApp</div>
+          </div>
+        </div>
+
+        <!-- Contact info cards -->
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="contact-card" style="border-left:4px solid #25D366;display:flex;align-items:center;gap:14px;">
+            <div style="width:44px;height:44px;background:#f0fdf4;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fab fa-whatsapp" style="color:#25D366;font-size:22px;"></i></div>
+            <div style="flex:1;">
+              <div style="font-weight:900;font-size:13px;color:#222;">WhatsApp (Commandes)</div>
+              <div style="font-weight:800;font-size:15px;color:#25D366;margin-top:2px;">+225 07 77 77 77 77</div>
+            </div>
+            <a href="https://wa.me/2250748552524" target="_blank" style="background:#25D366;color:#fff;font-weight:800;padding:7px 14px;border-radius:50px;font-size:12px;text-decoration:none;">Écrire</a>
+          </div>
+          <div class="contact-card" style="border-left:4px solid var(--jaune);display:flex;align-items:center;gap:14px;">
+            <div style="width:44px;height:44px;background:#fffbe6;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-envelope" style="color:#c8a000;font-size:20px;"></i></div>
+            <div><div style="font-weight:900;font-size:13px;color:#222;">Email</div><div style="font-weight:700;font-size:14px;color:#555;margin-top:2px;">amyra.shop@gmail.com</div></div>
+          </div>
+          <div class="contact-card" style="border-left:4px solid var(--jaune);display:flex;align-items:center;gap:14px;">
+            <div style="width:44px;height:44px;background:#f5edd8;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-map-marker-alt" style="color:var(--jaune);font-size:20px;"></i></div>
+            <div><div style="font-weight:900;font-size:13px;color:#222;">Localisation</div><div style="font-weight:700;font-size:14px;color:#555;margin-top:2px;">Abidjan, Côte d'Ivoire</div></div>
+          </div>
+          <div class="contact-card" style="border-left:4px solid #A07020;display:flex;align-items:center;gap:14px;">
+            <div style="width:44px;height:44px;background:#fdf5e0;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-clock" style="color:#A07020;font-size:20px;"></i></div>
+            <div><div style="font-weight:900;font-size:13px;color:#222;">Horaires</div><div style="font-weight:700;font-size:14px;color:#555;margin-top:2px;">Lun – Dim : 8h00 – 20h00</div></div>
+          </div>
+        </div>
+
+        <!-- NOS COORDONNÉES (as in mockup) -->
+        <div style="margin-top:24px;">
+          <div style="font-size:11px;font-weight:900;letter-spacing:2px;color:#bbb;text-transform:uppercase;margin-bottom:12px;">NOS COORDONNÉES</div>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#555;">
+            <div style="display:flex;align-items:center;gap:8px;"><i class="fab fa-whatsapp" style="color:#25D366;width:18px;"></i> +225 07 77 77 77 77</div>
+            <div style="display:flex;align-items:center;gap:8px;"><i class="fas fa-envelope" style="color:var(--jaune);width:18px;"></i> amyra.shop@gmail.com</div>
+            <div style="display:flex;align-items:center;gap:8px;"><i class="fas fa-map-marker-alt" style="color:var(--jaune);width:18px;"></i> Abidjan, Côte d'Ivoire</div>
+            <div style="display:flex;align-items:center;gap:8px;"><i class="fas fa-clock" style="color:#A07020;width:18px;"></i> Lun – Dim : 8h00 – 20h00</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: WA Button + Form -->
+      <div class="rv" style="transition-delay:.15s;">
+        <!-- WA CTA -->
+        <div style="background:#111;border-radius:16px;padding:28px;text-align:center;margin-bottom:24px;position:relative;overflow:hidden;">
+          <div style="position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=30') center/cover;opacity:.08;"></div>
+          <div style="position:relative;z-index:1;">
+            <i class="fab fa-whatsapp" style="font-size:44px;color:#25D366;margin-bottom:10px;display:block;"></i>
+            <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:#fff;margin-bottom:6px;">Discuter sur WhatsApp</h3>
+            <p style="color:#888;font-size:13px;line-height:1.7;margin-bottom:18px;">La façon la plus rapide de passer votre commande. Notre équipe répond en quelques minutes !</p>
+            <a href="https://wa.me/2250748552524?text=Bonjour AMYRA Shop ! Je souhaite discuter 😊" target="_blank" class="btn-wa-big">
+              <i class="fab fa-whatsapp" style="font-size:20px;"></i> DISCUTER SUR WHATSAPP
+            </a>
+          </div>
+        </div>
+
+        <!-- CONTACT FORM -->
+        <div class="about-card" style="background:#fff;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.08);padding:24px;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:900;color:#111;margin-bottom:4px;">Envoyez un message</h3>
+          <p style="font-size:13px;color:#aaa;margin-bottom:16px;">Sera transmis via WhatsApp</p>
+          <div id="success-msg" class="success-msg">✅ Message envoyé avec succès !</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;" class="form-2col">
+            <div><label class="form-label">Votre nom *</label><input type="text" id="f-name" class="form-input" placeholder="Ex: Aya Koné"/></div>
+            <div><label class="form-label">Téléphone *</label><input type="tel" id="f-phone" class="form-input" placeholder="07 XX XX XX XX"/></div>
+          </div>
+          <div style="margin-bottom:12px;"><label class="form-label">Objet</label>
+            <select id="f-subject" class="form-input"><option>Passer une commande</option><option>Infos sur un produit</option><option>Question livraison</option><option>Autre</option></select>
+          </div>
+          <div style="margin-bottom:16px;"><label class="form-label">Message *</label><textarea id="f-msg" class="form-input" rows="4" placeholder="Votre message ici..."></textarea></div>
+          <button class="btn-send" onclick="sendWA()"><i class="fab fa-whatsapp" style="font-size:18px;"></i> Envoyer via WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FAQ ═══════ -->
+<section style="padding:40px 40px 56px;background:#fafafa;">
+  <div style="max-width:760px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:28px;" class="rv">
+      <div class="slbl">FAQ</div>
+      <h2 class="stitle" style="margin-top:4px;">Questions fréquentes</h2>
+      <div class="sline" style="margin:10px auto 0;"></div>
+    </div>
+    <div id="faq-list" class="rv"></div>
+  </div>
+</section>
+
+<!-- ═══════ CTA FINAL ═══════ -->
+<section style="padding:0 40px 56px;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="background:linear-gradient(110deg,#1A1A1A,#3D2E00 60%,var(--jaune));border-radius:18px;padding:48px;text-align:center;position:relative;overflow:hidden;" class="rv cta-section">
+      <div style="position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1200&q=30') center/cover;opacity:.1;"></div>
+      <div style="position:relative;z-index:1;">
+        <div style="font-size:48px;margin-bottom:14px;">🛍️</div>
+        <h2 style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:#fff;margin-bottom:8px;">Prête à shopper ?</h2>
+        <p style="color:rgba(255,255,255,.85);font-size:15px;margin-bottom:24px;">Découvrez toute notre collection et commandez dès maintenant !</p>
+        <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;">
+          <a href="catalogue.html" style="background:#fff;color:var(--jaune);font-weight:900;padding:13px 28px;border-radius:50px;text-decoration:none;font-size:14px;">🛒 Voir les produits</a>
+          <a href="https://wa.me/2250748552524?text=Bonjour ! Je voudrais commander !" target="_blank" style="background:#25D366;color:#fff;font-weight:900;padding:13px 28px;border-radius:50px;text-decoration:none;font-size:14px;display:flex;align-items:center;gap:8px;"><i class="fab fa-whatsapp"></i> Commander maintenant</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="padding:48px 40px 28px;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="display:grid;grid-template-columns:1.4fr 1fr 1.2fr 1.2fr;gap:40px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);" class="footer-grid">
+      <div>
+       <img src="https://i.postimg.cc/76s54gkL/logo-Amyrashop.jpg" alt="AMYRA Shop" style="width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--jaune);"/>
+<div><div style="font-family:'Playfair Display',serif;font-weight:900;color:#fff;font-size:1.15rem;">AMYRA</div><div style="font-size:8px;letter-spacing:3px;color:#666;">Shop</div></div>
+        <p style="font-size:13px;line-height:1.7;color:#777;margin-bottom:14px;">Votre destination mode et lifestyle.<br/>Qualité, style et satisfaction garantis.</p>
+        <div style="display:flex;gap:8px;">
+          <a href="#" class="sc"><i class="fab fa-facebook"></i></a>
+          <a href="https://wa.me/2250748552524" class="sc" style="background:#25D366;"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 style="color:#fff;font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">LIENS RAPIDES</h4>
+        <a href="index.html" class="fl">Accueil</a>
+        <a href="catalogue.html" class="fl">Tous les produits</a>
+        <a href="apropos.html" class="fl">À propos & Contact</a>
+      </div>
+      <div>
+        <h4 style="color:#fff;font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">CATÉGORIES</h4>
+        <a href="catalogue.html?cat=homme" class="fl">Homme</a>
+        <a href="catalogue.html?cat=femme" class="fl">Femme</a>
+        <a href="catalogue.html?cat=tshirt" class="fl">Tee-shirts</a>
+        <a href="catalogue.html?cat=jeans" class="fl">Jeans</a>
+        <a href="catalogue.html?cat=chaussures" class="fl">Chaussures</a>
+        <a href="catalogue.html?cat=sacs" class="fl">Sacs à main</a>
+        <a href="catalogue.html?cat=parfums" class="fl">Parfums</a>
+        <a href="catalogue.html?cat=bijoux" class="fl">Bijoux</a>
+      </div>
+      <div>
+        <h4 style="color:#fff;font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">CONTACT</h4>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:#888;">
+          <div style="display:flex;align-items:center;gap:8px;"><i class="fab fa-whatsapp" style="color:#25D366;"></i> +225 07 48 55 25 24</div>
+          <div style="display:flex;align-items:center;gap:8px;"><i class="fas fa-envelope" style="color:var(--jaune);"></i> shopamyra2023@gmail.com</div>
+          <div style="display:flex;align-items:center;gap:8px;"><i class="fas fa-map-marker-alt" style="color:var(--jaune);"></i> Abidjan, Yopougon, Abidjan, Côte d'Ivoire</div>
+          <div style="display:flex;align-items:center;gap:8px;"><i class="fas fa-clock" style="color:#60a5fa;"></i> Lun – Dim : 8h00 – 20h00</div>
+        </div>
+      </div>
+    </div>
+    <div style="padding-top:18px;text-align:center;font-size:13px;color:#444;">© 2026 AMYRA Shop. Tous droits réservés.</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/2250748552524?text=Bonjour !" target="_blank" class="waf"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+const FAQS=[
+  {q:"Comment passer une commande ?",a:"C'est simple ! Cliquez sur le bouton 'Commander' du produit souhaité. Vous serez redirigé vers WhatsApp avec un message pré-rempli. Notre équipe vous confirmera rapidement !"},
+  {q:"Livrez-vous partout en Côte d'Ivoire ?",a:"Oui ! Nous livrons partout sur le territoire. Délais : 24-48h pour Abidjan, 2-5 jours pour les autres villes. Livraison gratuite dès 30 000 FCFA."},
+  {q:"Quels sont les modes de paiement ?",a:"Paiement à la livraison (cash), Orange Money, MTN Mobile Money et Wave. Vous payez uniquement à la réception de votre commande !"},
+  {q:"Puis-je retourner un article ?",a:"Si le produit reçu ne correspond pas à votre commande ou présente un défaut, contactez-nous dans les 48h via WhatsApp. Nous trouvons une solution rapidement."},
+  {q:"Comment connaître ma taille ?",a:"Contactez-nous sur WhatsApp, nos conseillers vous aident à trouver la taille parfaite selon vos mensurations. Nous avons aussi des guides de tailles disponibles."},
+  {q:"Proposez-vous des promotions ?",a:"Oui ! Suivez-nous sur Instagram, Facebook et TikTok. Inscrivez-vous à notre liste WhatsApp pour recevoir nos offres exclusives en avant-première."},
+];
+const fl=document.getElementById('faq-list');
+fl.innerHTML=FAQS.map((f,i)=>`
+<div class="faq-item">
+  <div class="faq-q" onclick="tfaq(${i})">
+    <span>${f.q}</span>
+    <i class="fas fa-plus faq-icon" id="fi-${i}"></i>
+  </div>
+  <div class="faq-a" id="fa-${i}">${f.a}</div>
+</div>`).join('');
+
+function tfaq(i){
+  const a=document.getElementById(`fa-${i}`);
+  const ic=document.getElementById(`fi-${i}`);
+  const isOpen=a.classList.contains('open');
+  document.querySelectorAll('.faq-a').forEach(x=>x.classList.remove('open'));
+  document.querySelectorAll('.faq-icon').forEach(x=>x.classList.remove('open'));
+  if(!isOpen){a.classList.add('open');ic.classList.add('open');}
+}
+
+function sendWA(){
+  const name=document.getElementById('f-name').value.trim();
+  const phone=document.getElementById('f-phone').value.trim();
+  const sub=document.getElementById('f-subject').value;
+  const msg=document.getElementById('f-msg').value.trim();
+  if(!name||!msg){alert('Veuillez remplir votre nom et votre message.');return;}
+  const m=encodeURIComponent(`Bonjour AMYRA Shop ! 👋\n\nNom : ${name}\nTél : ${phone||'Non renseigné'}\nObjet : ${sub}\n\nMessage :\n${msg}\n\nMerci 😊`);
+  window.open(`https://wa.me/2250748552524?text=${m}`,'_blank');
+  document.getElementById('success-msg').style.display='block';
+  document.getElementById('f-name').value='';
+  document.getElementById('f-phone').value='';
+  document.getElementById('f-msg').value='';
+  setTimeout(()=>document.getElementById('success-msg').style.display='none',5000);
+}
+
+const wl=JSON.parse(localStorage.getItem('amyra_wl')||'[]');
+document.getElementById('wc').textContent=wl.length;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

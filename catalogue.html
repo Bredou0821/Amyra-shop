@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tous les produits – AMYRA Shop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root{--jaune:#C8962A;--fuchsia:#8B6914;--orange:#A07020;--noir:#111;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Nunito',sans-serif;background:#fff;overflow-x:hidden;}
+    .topbar{background:#1A1A1A;color:var(--jaune);font-size:12px;font-weight:800;text-align:center;padding:8px 16px;}
+    nav{background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.08);position:sticky;top:0;z-index:1000;}
+    .logo-text{font-family:'Playfair Display',serif;font-weight:900;font-size:1.3rem;color:#111;line-height:1.1;}
+    .logo-sub{font-size:9px;letter-spacing:3px;color:#999;font-weight:700;}
+    .nav-link{font-weight:700;font-size:14px;color:#333;text-decoration:none;transition:color .2s;}
+    .nav-link:hover,.nav-link.active{color:var(--jaune);}
+    .badge{background:var(--jaune);color:#fff;font-size:9px;font-weight:900;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:absolute;top:-7px;right:-7px;}
+
+    /* LOGO IMAGE */
+    .logo-img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--jaune);flex-shrink:0;}
+    .logo-fallback{width:44px;height:44px;background:#111;border-radius:50%;border:2px solid var(--jaune);display:none;align-items:center;justify-content:center;flex-shrink:0;}
+
+    /* PAGE HEADER */
+    .page-hdr{background:linear-gradient(110deg,#1A1A1A,#3D2E00 60%,var(--jaune));padding:36px 40px;position:relative;overflow:hidden;}
+    .page-hdr::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1400&q=30') center/cover;opacity:.12;}
+
+    /* FILTER PANEL */
+    .filter-panel{background:#fff;border-radius:14px;box-shadow:0 3px 16px rgba(0,0,0,.08);padding:20px;}
+    .f-section-title{font-size:13px;font-weight:900;color:#111;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #f0f0f0;}
+    .f-label{font-size:10px;font-weight:900;color:#aaa;text-transform:uppercase;letter-spacing:2px;margin-bottom:8px;display:block;}
+    .cat-radio{display:flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:7px;}
+    .cat-radio input{accent-color:var(--jaune);cursor:pointer;width:15px;height:15px;}
+    .cat-radio label{font-size:13px;font-weight:700;color:#444;cursor:pointer;}
+    input[type=range]{width:100%;accent-color:var(--jaune);}
+    .clr-dot{width:24px;height:24px;border-radius:50%;cursor:pointer;border:3px solid transparent;transition:all .2s;}
+    .clr-dot.sel{border-color:#111;transform:scale(1.15);}
+    .sz-btn{min-width:36px;height:34px;border-radius:8px;font-size:12px;font-weight:800;border:2px solid #e5e7eb;background:#fff;color:#555;cursor:pointer;transition:all .2s;padding:0 8px;}
+    .sz-btn:hover,.sz-btn.sel{background:var(--jaune);color:#111;border-color:var(--jaune);}
+    .btn-reset{background:#1A1A1A;color:var(--jaune);font-weight:900;border:none;border-radius:8px;padding:11px;width:100%;cursor:pointer;font-size:13px;font-family:'Nunito',sans-serif;transition:background .2s;margin-top:8px;}
+    .btn-reset:hover{background:#3D2E00;}
+
+    /* SORT BAR */
+    .sort-bar{background:#fff;border-radius:10px;padding:12px 16px;box-shadow:0 2px 10px rgba(0,0,0,.06);display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+    .sort-sel{border:2px solid #e5e7eb;border-radius:50px;padding:7px 16px;font-size:13px;font-weight:700;color:#555;background:#fff;cursor:pointer;outline:none;font-family:'Nunito',sans-serif;}
+    .sort-sel:focus{border-color:var(--jaune);}
+
+    /* PRODUCT CARDS */
+    .pcard{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 3px 16px rgba(0,0,0,.07);transition:transform .28s,box-shadow .28s;position:relative;}
+    .pcard:hover{transform:translateY(-5px);box-shadow:0 12px 36px rgba(0,0,0,.13);}
+    .pcard-img{width:100%;height:200px;object-fit:cover;object-position:top center;}
+    .badge-new{background:var(--fuchsia);color:#fff;font-size:10px;font-weight:900;padding:3px 10px;border-radius:20px;position:absolute;top:10px;left:10px;}
+    .badge-promo{background:var(--orange);color:#fff;font-size:10px;font-weight:900;padding:3px 10px;border-radius:20px;position:absolute;top:10px;left:10px;}
+    .pprice{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--jaune);}
+    .pprice-old{font-size:.8rem;color:#bbb;text-decoration:line-through;}
+    .stars-y{color:var(--jaune);font-size:12px;}
+    .btn-wa{background:#25D366;color:#fff;font-weight:800;padding:9px;border-radius:8px;font-size:12px;display:flex;align-items:center;justify-content:center;gap:5px;border:none;cursor:pointer;width:100%;transition:background .2s;font-family:'Nunito',sans-serif;}
+    .btn-wa:hover{background:#1da851;}
+    .wish-b{position:absolute;top:10px;right:10px;width:32px;height:32px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.1);border:none;cursor:pointer;z-index:2;transition:all .2s;}
+    .wish-b:hover{background:var(--jaune);color:#fff;}
+
+    /* PAGINATION */
+    .pg-btn{width:36px;height:36px;border-radius:50%;border:2px solid #e5e7eb;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:700;font-size:13px;transition:all .2s;font-family:'Nunito',sans-serif;}
+    .pg-btn:hover,.pg-btn.cur{background:var(--jaune);border-color:var(--jaune);color:#fff;}
+
+    /* NO RESULT */
+    .no-res{text-align:center;padding:60px 20px;color:#bbb;}
+
+    /* MOBILE FILTER */
+    .mob-filter-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:998;}
+    .mob-filter-panel{display:none;position:fixed;left:0;top:0;bottom:0;width:82%;max-width:310px;background:#fff;z-index:999;overflow-y:auto;padding:20px;}
+    .mob-filter-overlay.open,.mob-filter-panel.open{display:block;}
+
+    /* WA FLOAT */
+    .waf{position:fixed;bottom:24px;right:24px;z-index:9999;width:54px;height:54px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;box-shadow:0 6px 28px rgba(37,211,102,.5);text-decoration:none;animation:wap 2.2s infinite;}
+    @keyframes wap{0%,100%{box-shadow:0 6px 28px rgba(37,211,102,.5)}50%{box-shadow:0 8px 40px rgba(37,211,102,.8)}}
+    footer{background:#111;color:#888;}
+    .fl{color:#888;font-size:13px;text-decoration:none;display:block;margin-bottom:5px;transition:color .2s;}
+    .fl:hover{color:var(--jaune);}
+    .sc{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;transition:all .2s;}
+    .sc:hover{background:var(--jaune);}
+    ::-webkit-scrollbar{width:5px;}
+    ::-webkit-scrollbar-thumb{background:var(--jaune);border-radius:10px;}
+
+    /* ══════════ RESPONSIVE MOBILE ══════════ */
+    @media(max-width:768px){
+      nav{padding:10px 16px !important;}
+      #mob{padding:12px 16px 8px !important;}
+      #sbar{padding:10px 16px !important;}
+      .nav-desktop{display:none !important;}
+      .page-hdr{padding:24px 16px !important;}
+      .page-hdr h1{font-size:1.5rem !important;}
+      #main-grid{grid-template-columns:1fr !important;padding:12px 16px !important;}
+      #main-grid > aside{display:none !important;}
+      #pgrid{grid-template-columns:1fr 1fr !important;gap:12px !important;}
+      .pcard-img{height:160px !important;}
+      footer{padding:32px 16px 20px !important;}
+      .footer-grid{grid-template-columns:1fr 1fr !important;gap:20px !important;}
+    }
+    @media(max-width:420px){
+      #pgrid{grid-template-columns:1fr 1fr !important;}
+      .footer-grid{grid-template-columns:1fr !important;}
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar">🚚 Livraison rapide partout en Côte d'Ivoire 🛵</div>
+
+<!-- NAV -->
+<nav style="padding:10px 40px;">
+  <div style="max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;">
+
+    <!-- ✅ LOGO — remplace l'URL par le chemin de ton fichier si besoin -->
+    <a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+      <img src="https://i.postimg.cc/76s54gkL/logo-Amyrashop.jpg" alt="AMYRA Shop" class="logo-img"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+      <div class="logo-fallback">
+        <i class="fas fa-crown" style="color:var(--jaune);font-size:14px;"></i>
+      </div>
+      <div><div class="logo-text">AMYRA</div><div class="logo-sub">Shop</div></div>
+    </a>
+
+    <!-- LIENS DESKTOP -->
+    <div class="nav-desktop hidden md:flex" style="gap:40px;">
+      <a href="index.html" class="nav-link">Accueil</a>
+      <a href="catalogue.html" class="nav-link active">Tous les produits</a>
+      <a href="apropos.html" class="nav-link">À propos & Contact</a>
+    </div>
+
+    <!-- ICÔNES + BURGER -->
+    <div style="display:flex;align-items:center;gap:16px;">
+      <button onclick="toggleSearch()" style="background:none;border:none;cursor:pointer;font-size:18px;color:#555;"><i class="fas fa-search"></i></button>
+      <div style="position:relative;"><i class="far fa-heart" style="font-size:18px;color:#555;cursor:pointer;"></i><span class="badge" id="wc">0</span></div>
+      <div style="position:relative;"><i class="fas fa-shopping-bag" style="font-size:18px;color:#555;cursor:pointer;"></i><span class="badge">0</span></div>
+      <button onclick="document.getElementById('mob').classList.toggle('hidden')" class="md:hidden" style="background:none;border:none;cursor:pointer;font-size:18px;color:#555;"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+
+  <!-- MENU MOBILE -->
+  <div id="mob" class="hidden" style="padding:14px 40px 10px;border-top:1px solid #f2f2f2;margin-top:8px;">
+    <a href="index.html" style="display:block;padding:10px 0;font-weight:700;color:#333;text-decoration:none;border-bottom:1px solid #f5f5f5;">Accueil</a>
+    <a href="catalogue.html" style="display:block;padding:10px 0;font-weight:700;color:var(--jaune);text-decoration:none;border-bottom:1px solid #f5f5f5;">Tous les produits</a>
+    <a href="apropos.html" style="display:block;padding:10px 0;font-weight:700;color:#333;text-decoration:none;">À propos & Contact</a>
+  </div>
+
+  <!-- BARRE RECHERCHE -->
+  <div id="sbar" class="hidden" style="padding:10px 40px;border-top:1px solid #f2f2f2;">
+    <div style="max-width:400px;margin:0 auto;display:flex;gap:8px;">
+      <input id="sinp" type="text" placeholder="Rechercher..." style="flex:1;border:2px solid #c8962a;border-radius:50px;padding:8px 16px;font-size:13px;outline:none;font-family:'Nunito',sans-serif;" onkeydown="if(event.key==='Enter')applySearch()"/>
+      <button onclick="applySearch()" style="background:#1A1A1A;color:var(--jaune);border:none;border-radius:50px;padding:8px 18px;font-weight:700;cursor:pointer;font-size:13px;">Chercher</button>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-hdr">
+  <div style="position:relative;z-index:1;max-width:1200px;margin:0 auto;">
+    <div style="font-size:12px;color:rgba(255,255,255,.7);margin-bottom:4px;"><a href="index.html" style="color:rgba(255,255,255,.7);text-decoration:none;">Accueil</a> › Tous les produits</div>
+    <h1 style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:#fff;">TOUS LES PRODUITS</h1>
+  </div>
+</div>
+
+<!-- MOBILE FILTER BTN -->
+<div class="md:hidden" style="background:#fff;padding:10px 16px;border-bottom:1px solid #f2f2f2;display:flex;align-items:center;justify-content:space-between;position:sticky;top:57px;z-index:50;">
+  <button onclick="openMob()" style="display:flex;align-items:center;gap:6px;font-weight:800;font-size:13px;border:2px solid var(--jaune);color:var(--jaune);background:#fff;padding:8px 16px;border-radius:50px;cursor:pointer;">
+    <i class="fas fa-sliders-h"></i> Filtres
+  </button>
+  <span id="res-count-m" style="font-size:13px;font-weight:700;color:#888;">0 produits</span>
+  <select id="sort-sel-m" onchange="doSort()" style="border:2px solid #e5e7eb;border-radius:50px;padding:6px 14px;font-size:12px;font-weight:700;font-family:'Nunito',sans-serif;outline:none;">
+    <option value="pop">Popularité</option>
+    <option value="asc">Prix ↑</option>
+    <option value="desc">Prix ↓</option>
+    <option value="new">Nouveautés</option>
+  </select>
+</div>
+
+<!-- MAIN -->
+<div style="max-width:1200px;margin:0 auto;padding:24px 40px;display:grid;grid-template-columns:220px 1fr;gap:24px;" id="main-grid">
+
+  <!-- FILTER PANEL (desktop) -->
+  <aside class="hidden md:block">
+    <div class="filter-panel" style="position:sticky;top:80px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+        <span style="font-weight:900;font-size:14px;text-transform:uppercase;letter-spacing:1px;"><i class="fas fa-sliders-h" style="color:var(--jaune);margin-right:6px;"></i>FILTRES</span>
+      </div>
+      <div style="margin-bottom:18px;">
+        <span class="f-label">Catégories</span>
+        <div id="cat-list">
+          <label class="cat-radio"><input type="radio" name="cat" value="all" checked onchange="applyFilters()"/><label>Tous</label></label>
+          <label class="cat-radio"><input type="radio" name="cat" value="homme" onchange="applyFilters()"/><label>Homme</label></label>
+          <label class="cat-radio"><input type="radio" name="cat" value="femme" onchange="applyFilters()"/><label>Femme</label></label>
+          <label class="cat-radio"><input type="radio" name="cat" value="tshirt" onchange="applyFilters()"/><label>Tee-shirts</label></label>
+          <label class="cat-radio"><input type="radio" name="cat" value="jeans" onchange="applyFilters()"/><label>Jeans</label></label>
+          <label class="cat-radio"><input type="radio" name="cat" value="chaussures" onchange="applyFilters()"/><label>Chaussures</label></label>
+          <label class="cat-radio"><input type="radio" name="cat" value="sacs" onchange="applyFilters()"/><label>Sacs à main</label></label>
+          <label class="cat-radio"><input type="radio" name="cat" value="parfums" onchange="applyFilters()"/><label>Parfums</label></label>
+          <label class="cat-radio"><input type="radio" name="cat" value="bijoux" onchange="applyFilters()"/><label>Bijoux</label></label>
+        </div>
+      </div>
+      <div style="margin-bottom:18px;">
+        <span class="f-label">Prix</span>
+        <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#aaa;margin-bottom:4px;">
+          <span>0 FCFA</span><span id="pmax-lbl">100 000 FCFA</span>
+        </div>
+        <input type="range" id="price-range" min="0" max="100000" step="1000" value="100000" oninput="updPrice(this.value)"/>
+      </div>
+      <div style="margin-bottom:18px;">
+        <span class="f-label">Couleurs</span>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;" id="clr-btns">
+          <div class="clr-dot sel" data-c="all" style="background:linear-gradient(135deg,var(--fuchsia),var(--jaune));width:24px;height:24px;" title="Tous" onclick="selColor('all',this)"></div>
+          <div class="clr-dot" data-c="noir" style="background:#111;" title="Noir" onclick="selColor('noir',this)"></div>
+          <div class="clr-dot" data-c="blanc" style="background:#f5f5f5;border:1px solid #ddd;" title="Blanc" onclick="selColor('blanc',this)"></div>
+          <div class="clr-dot" data-c="rose" style="background:var(--fuchsia);" title="Rose" onclick="selColor('rose',this)"></div>
+          <div class="clr-dot" data-c="bleu" style="background:#1565C0;" title="Bleu" onclick="selColor('bleu',this)"></div>
+          <div class="clr-dot" data-c="rouge" style="background:#C62828;" title="Rouge" onclick="selColor('rouge',this)"></div>
+          <div class="clr-dot" data-c="or" style="background:var(--jaune);" title="Or" onclick="selColor('or',this)"></div>
+          <div class="clr-dot" data-c="vert" style="background:#2E7D32;" title="Vert" onclick="selColor('vert',this)"></div>
+        </div>
+      </div>
+      <div style="margin-bottom:20px;">
+        <span class="f-label">Tailles</span>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;" id="sz-btns">
+          <button class="sz-btn sel" data-s="all" onclick="selSize('all',this)">Tous</button>
+          <button class="sz-btn" data-s="XS" onclick="selSize('XS',this)">XS</button>
+          <button class="sz-btn" data-s="S" onclick="selSize('S',this)">S</button>
+          <button class="sz-btn" data-s="M" onclick="selSize('M',this)">M</button>
+          <button class="sz-btn" data-s="L" onclick="selSize('L',this)">L</button>
+          <button class="sz-btn" data-s="XL" onclick="selSize('XL',this)">XL</button>
+          <button class="sz-btn" data-s="XXL" onclick="selSize('XXL',this)">XXL</button>
+        </div>
+      </div>
+      <button class="btn-reset" onclick="resetAll()">RÉINITIALISER</button>
+    </div>
+  </aside>
+
+  <!-- PRODUCTS AREA -->
+  <div>
+    <div class="sort-bar hidden md:flex">
+      <span id="res-count" style="font-size:13px;font-weight:700;color:#888;">0 produits</span>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span style="font-size:13px;font-weight:700;color:#aaa;">Trier par :</span>
+        <select id="sort-sel" onchange="doSort()" class="sort-sel">
+          <option value="pop">Popularité</option>
+          <option value="asc">Prix croissant</option>
+          <option value="desc">Prix décroissant</option>
+          <option value="new">Nouveautés</option>
+        </select>
+      </div>
+    </div>
+    <div id="pgrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;"></div>
+    <div id="no-res" class="no-res hidden">
+      <div style="font-size:48px;margin-bottom:12px;">🔍</div>
+      <h3 style="font-size:18px;font-weight:800;margin-bottom:8px;">Aucun produit trouvé</h3>
+      <p style="font-size:14px;margin-bottom:20px;">Essayez de modifier vos filtres</p>
+      <button onclick="resetAll()" class="btn-reset" style="width:auto;padding:12px 32px;display:inline-block;">Réinitialiser</button>
+    </div>
+    <div id="pag" style="display:flex;justify-content:center;gap:8px;margin-top:32px;flex-wrap:wrap;"></div>
+  </div>
+</div>
+
+<!-- MOBILE FILTER OVERLAY -->
+<div id="mob-overlay" class="mob-filter-overlay" onclick="closeMob()"></div>
+<div id="mob-panel" class="mob-filter-panel">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+    <span style="font-weight:900;font-size:14px;text-transform:uppercase;"><i class="fas fa-sliders-h" style="color:var(--jaune);margin-right:6px;"></i>FILTRES</span>
+    <button onclick="closeMob()" style="background:none;border:none;font-size:20px;cursor:pointer;color:#888;"><i class="fas fa-times"></i></button>
+  </div>
+  <div style="margin-bottom:16px;">
+    <span class="f-label">Catégories</span>
+    <div id="cat-list-m">
+      <label class="cat-radio"><input type="radio" name="catm" value="all" checked onchange="applyFilters()"/><label>Tous</label></label>
+      <label class="cat-radio"><input type="radio" name="catm" value="homme" onchange="applyFilters()"/><label>Homme</label></label>
+      <label class="cat-radio"><input type="radio" name="catm" value="femme" onchange="applyFilters()"/><label>Femme</label></label>
+      <label class="cat-radio"><input type="radio" name="catm" value="tshirt" onchange="applyFilters()"/><label>Tee-shirts</label></label>
+      <label class="cat-radio"><input type="radio" name="catm" value="jeans" onchange="applyFilters()"/><label>Jeans</label></label>
+      <label class="cat-radio"><input type="radio" name="catm" value="chaussures" onchange="applyFilters()"/><label>Chaussures</label></label>
+      <label class="cat-radio"><input type="radio" name="catm" value="sacs" onchange="applyFilters()"/><label>Sacs à main</label></label>
+      <label class="cat-radio"><input type="radio" name="catm" value="parfums" onchange="applyFilters()"/><label>Parfums</label></label>
+      <label class="cat-radio"><input type="radio" name="catm" value="bijoux" onchange="applyFilters()"/><label>Bijoux</label></label>
+    </div>
+  </div>
+  <div style="margin-bottom:16px;">
+    <span class="f-label">Prix max</span>
+    <input type="range" id="price-range-m" min="0" max="100000" step="1000" value="100000" oninput="updPriceM(this.value)"/>
+    <div style="text-align:center;font-size:11px;font-weight:700;color:var(--jaune);margin-top:4px;" id="pmax-lbl-m">100 000 FCFA</div>
+  </div>
+  <div style="margin-bottom:16px;">
+    <span class="f-label">Tailles</span>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;" id="sz-btns-m">
+      <button class="sz-btn sel" data-s="all" onclick="selSizeM('all',this)">Tous</button>
+      <button class="sz-btn" data-s="XS" onclick="selSizeM('XS',this)">XS</button>
+      <button class="sz-btn" data-s="S" onclick="selSizeM('S',this)">S</button>
+      <button class="sz-btn" data-s="M" onclick="selSizeM('M',this)">M</button>
+      <button class="sz-btn" data-s="L" onclick="selSizeM('L',this)">L</button>
+      <button class="sz-btn" data-s="XL" onclick="selSizeM('XL',this)">XL</button>
+      <button class="sz-btn" data-s="XXL" onclick="selSizeM('XXL',this)">XXL</button>
+    </div>
+  </div>
+  <button class="btn-reset" onclick="resetAll();closeMob()">RÉINITIALISER</button>
+  <button onclick="closeMob()" style="background:#f0f0f0;color:#555;font-weight:800;border:none;border-radius:8px;padding:11px;width:100%;cursor:pointer;font-size:13px;font-family:'Nunito',sans-serif;margin-top:6px;">Appliquer & Fermer</button>
+</div>
+
+<!-- FOOTER -->
+<footer style="padding:48px 40px 28px;margin-top:40px;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="display:grid;grid-template-columns:1.4fr 1fr 1.2fr 1.2fr;gap:40px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);" class="footer-grid">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <!-- ✅ LOGO FOOTER -->
+          <img src="https://i.postimg.cc/76s54gkL/logo-Amyrashop.jpg" alt="AMYRA Shop" style="width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--jaune);"/>
+          <div><div style="font-family:'Playfair Display',serif;font-weight:900;color:#fff;font-size:1.1rem;">AMYRA</div><div style="font-size:8px;letter-spacing:3px;color:#666;">Shop</div></div>
+        </div>
+        <p style="font-size:13px;line-height:1.7;margin-bottom:14px;color:#777;">Votre destination mode et lifestyle.</p>
+        <div style="display:flex;gap:8px;">
+          <a href="https://www.facebook.com/share/1a6JHiUw52/" class="sc"><i class="fab fa-facebook"></i></a>
+          <a href="https://wa.me/2250748552524" class="sc" style="background:#25D366;"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 style="color:#fff;font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">LIENS RAPIDES</h4>
+        <a href="index.html" class="fl">Accueil</a>
+        <a href="catalogue.html" class="fl">Tous les produits</a>
+        <a href="apropos.html" class="fl">À propos & Contact</a>
+      </div>
+      <div>
+        <h4 style="color:#fff;font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">CATÉGORIES</h4>
+        <a href="?cat=homme" class="fl">Homme</a>
+        <a href="?cat=femme" class="fl">Femme</a>
+        <a href="?cat=tshirt" class="fl">Tee-shirts</a>
+        <a href="?cat=jeans" class="fl">Jeans</a>
+        <a href="?cat=chaussures" class="fl">Chaussures</a>
+        <a href="?cat=sacs" class="fl">Sacs à main</a>
+        <a href="?cat=parfums" class="fl">Parfums</a>
+        <a href="?cat=bijoux" class="fl">Bijoux</a>
+      </div>
+      <div>
+        <h4 style="color:#fff;font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">CONTACT</h4>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;">
+          <div style="display:flex;align-items:center;gap:8px;"><i class="fab fa-whatsapp" style="color:#25D366;"></i> +225 07 48 55 25 24</div>
+          <div style="display:flex;align-items:center;gap:8px;"><i class="fas fa-envelope" style="color:var(--jaune);"></i> shopamyra2023@gmail.com</div>
+          <div style="display:flex;align-items:center;gap:8px;"><i class="fas fa-map-marker-alt" style="color:var(--jaune);"></i> Abidjan, Côte d'Ivoire</div>
+          <div style="display:flex;align-items:center;gap:8px;"><i class="fas fa-clock" style="color:#60a5fa;"></i> Lun – Dim : 8h00 – 20h00</div>
+        </div>
+      </div>
+    </div>
+    <div style="padding-top:18px;text-align:center;font-size:13px;color:#444;">© 2026 AMYRA Shop. Tous droits réservés.</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/2250748552524?text=Bonjour !" target="_blank" class="waf"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+const PRODUCTS=[
+  {id:1,name:"Tee-shirt Oversize",cat:"tshirt",price:5000,oldPrice:null,img:"https://i1-e.pinimg.com/736x/66/9e/ba/669eba3dc1ce707fc3e377f509d87648.jpg",badge:null,color:"blanc",taille:"L",stars:4.2,reviews:15},
+  {id:2,name:"Jean Slim Fit",cat:"jeans",price:15000,oldPrice:null,img:"https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&q=80",badge:"NEW",color:"bleu",taille:"M",stars:4.5,reviews:30},
+  {id:3,name:"Sneakers homme",cat:"chaussures",price:22000,oldPrice:28000,img:"https://i1-e.pinimg.com/1200x/39/e2/0f/39e20f6b8d2b3d6021b815f948b8ee3b.jpg",badge:"PROMO",color:"blanc",taille:"42",stars:4.8,reviews:56},
+  {id:4,name:"Chemise Homme Élégante",cat:"homme",price:14000,oldPrice:null,img:"https://i.postimg.cc/RZqgKZ6L/690737340-951228937914430-8647100921247128723-n.jpg",badge:"NEW",color:"bleu",taille:"M",stars:4.5,reviews:23},
+  {id:5,name:"Robe Femme Élégante",cat:"femme",price:12500,oldPrice:22000,img:"https://i.postimg.cc/RZqgKZ6L/690737340-951228937914430-8647100921247128723-n.jpg",badge:"PROMO",color:"rose",taille:"S",stars:5,reviews:41},
+  {id:6,name:"Sac à Main Luxe",cat:"sacs",price:20000,oldPrice:null,img:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&q=80",badge:null,color:"noir",taille:null,stars:4.7,reviews:19},
+  {id:7,name:"Parfum Prestige",cat:"parfums",price:16000,oldPrice:null,img:"https://i1-e.pinimg.com/1200x/d3/15/5e/d3155ebf79bcc3cf9eba12a26097d695.jpg",badge:"NEW",color:null,taille:null,stars:4.9,reviews:38},
+  {id:8,name:"Robe de plage",cat:"femme",price:12000,oldPrice:null,img:"https://i.postimg.cc/9FhrzzvM/plage.jpg",badge:null,color:"or",taille:null,stars:4.6,reviews:22},
+  {id:9,name:"Boucles d'Oreilles Or",cat:"bijoux",price:2000,oldPrice:9000,img:"https://i.pinimg.com/736x/13/6d/41/136d4138e5afad938d5c40492f830ecc.jpg",badge:"PROMO",color:"or",taille:null,stars:4.4,reviews:17},
+  {id:10,name:"Chaîne Fine Or",cat:"bijoux",price:8500,oldPrice:null,img:"https://i.postimg.cc/Y9HdTc8t/Small-gold-butterfly-necklace.jpg",badge:null,color:"or",taille:null,stars:4.7,reviews:29},
+  {id:11,name:"Bague Chic",cat:"bijoux",price:2000,oldPrice:null,img:"https://i1-e.pinimg.com/1200x/5b/32/9a/5b329afc5d35c66648ecd982e8849c5b.jpg",badge:"NEW",color:"or",taille:null,stars:4.5,reviews:12},
+  {id:12,name:"Sandales Femme",cat:"chaussures",price:12000,oldPrice:null,img:"https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?w=400&q=80",badge:"PROMO",color:"beige",taille:"39",stars:4.3,reviews:24},
+  {id:13,name:"Polo Homme",cat:"homme",price:11000,oldPrice:null,img:"https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?w=400&q=80",badge:null,color:"vert",taille:"L",stars:4.2,reviews:18},
+  {id:14,name:"Ensemble pantalon femme",cat:"femme",price:14500,oldPrice:null,img:"https://i.postimg.cc/tRBR2944/CHIC-ENS.jpg",badge:"NEW",color:"rouge",taille:"M",stars:4.6,reviews:33},
+  {id:15,name:"Parfum Élégance",cat:"parfums",price:15000,oldPrice:10000,img:"https://i.pinimg.com/736x/27/db/ce/27dbce8e2e0d7863fdcac773a18b776e.jpg",badge:"PROMO",color:null,taille:null,stars:4.8,reviews:45},
+  {id:16,name:"Sac à main",cat:"sacs",price:17000,oldPrice:null,img:"https://i1-e.pinimg.com/736x/55/4e/f7/554ef73b3d40efc2df1eef3db59b1048.jpg",badge:null,color:"noir",taille:null,stars:4.1,reviews:20},
+  {id:17,name:"T-shirt Imprimé",cat:"tshirt",price:5000,oldPrice:null,img:"https://i1-e.pinimg.com/1200x/d7/8d/91/d78d912cc746ab16567b9ed78863af92.jpg",badge:"NEW",color:"rouge",taille:"M",stars:4.3,reviews:14},
+  {id:18,name:"Jean Bootcut",cat:"jeans",price:16000,oldPrice:20000,img:"https://images.unsplash.com/photo-1582552938357-32b906df40cb?w=400&q=80",badge:"PROMO",color:"bleu",taille:"L",stars:4.4,reviews:27},
+  {id:19,name:"Mocassins Homme",cat:"chaussures",price:19000,oldPrice:null,img:"https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=400&q=80",badge:null,color:"noir",taille:"43",stars:4.5,reviews:31},
+  {id:20,name:"Pochette Femme",cat:"sacs",price:9000,oldPrice:12000,img:"https://i.pinimg.com/736x/d3/46/ab/d346ab03324711a9dee9469bc1510b8d.jpg",badge:"PROMO",color:"rose",taille:null,stars:4.3,reviews:16},
+  {id:21,name:"Sac à main",cat:"sacs",price:13000,oldPrice:null,img:"https://i1-e.pinimg.com/736x/d3/59/a4/d359a44b3badc1a7a116ca621ec1c83a.jpg",badge:null,color:null,taille:null,stars:4.6,reviews:34},
+  {id:22,name:"Veste Homme Chic",cat:"homme",price:23000,oldPrice:null,img:"https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=400&q=80",badge:"NEW",color:"noir",taille:"L",stars:4.7,reviews:39},
+  {id:23,name:"Chic robe coton",cat:"femme",price:12000,oldPrice:30000,img:"https://i.postimg.cc/63qgQfVB/CHIC-RBE.jpg",badge:"PROMO",color:"noir",taille:"M",stars:4.9,reviews:52},
+  {id:24,name:"Montre Luxe",cat:"bijoux",price:25000,oldPrice:null,img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80",badge:null,color:"or",taille:null,stars:4.8,reviews:43},
+];
+
+let filtered=[...PRODUCTS],curCat='all',curColor='all',curSize='all',curPriceMax=100000,curPage=1,perPage=9,sortMode='pop',searchQ='';
+let wl=JSON.parse(localStorage.getItem('amyra_wl')||'[]');
+function fp(p){return p.toLocaleString('fr-FR')+' FCFA';}
+function st(n){return '★'.repeat(Math.floor(n))+'☆'.repeat(5-Math.floor(n));}
+function cl(c){const m={homme:'Homme',femme:'Femme',tshirt:'Tee-shirts',jeans:'Jeans',chaussures:'Chaussures',sacs:'Sacs à main',parfums:'Parfums',bijoux:'Bijoux'};return m[c]||c;}
+
+function applyFilters(){
+  const catEl=document.querySelector('input[name=cat]:checked')||document.querySelector('input[name=catm]:checked');
+  curCat=catEl?catEl.value:'all';
+  filtered=PRODUCTS.filter(p=>{
+    const cOk=curCat==='all'||p.cat===curCat;
+    const colOk=curColor==='all'||p.color===curColor;
+    const sOk=curSize==='all'||p.taille===curSize||p.taille===null;
+    const pOk=p.price<=curPriceMax;
+    const qOk=!searchQ||p.name.toLowerCase().includes(searchQ.toLowerCase());
+    return cOk&&colOk&&sOk&&pOk&&qOk;
+  });
+  doSort(false);curPage=1;render();
+}
+
+function doSort(rerender=true){
+  const sel=document.getElementById('sort-sel')||document.getElementById('sort-sel-m');
+  if(sel)sortMode=sel.value;
+  switch(sortMode){
+    case'asc':filtered.sort((a,b)=>a.price-b.price);break;
+    case'desc':filtered.sort((a,b)=>b.price-a.price);break;
+    case'new':filtered.sort((a,b)=>b.id-a.id);break;
+    default:filtered.sort((a,b)=>b.reviews-a.reviews);
+  }
+  if(rerender)render();
+}
+
+function render(){
+  const grid=document.getElementById('pgrid');
+  const noRes=document.getElementById('no-res');
+  const cnt=document.getElementById('res-count');
+  const cntM=document.getElementById('res-count-m');
+  const txt=`${filtered.length} produit${filtered.length>1?'s':''}`;
+  if(cnt)cnt.textContent=txt;if(cntM)cntM.textContent=txt;
+  if(!filtered.length){grid.innerHTML='';noRes.classList.remove('hidden');renderPag();return;}
+  noRes.classList.add('hidden');
+  const slice=filtered.slice((curPage-1)*perPage,curPage*perPage);
+  grid.innerHTML=slice.map(p=>`
+<div class="pcard">
+  <div style="position:relative;">
+    <img src="${p.img}" alt="${p.name}" class="pcard-img"/>
+    ${p.badge==='NEW'?'<span class="badge-new">NOUVEAU</span>':p.badge==='PROMO'?'<span class="badge-promo">PROMO</span>':''}
+    <button class="wish-b" id="wb-${p.id}" onclick="tw(${p.id},this)">
+      <i class="${wl.includes(p.id)?'fas':'far'} fa-heart" style="color:${wl.includes(p.id)?'var(--jaune)':'#bbb'};font-size:13px;"></i>
+    </button>
+  </div>
+  <div style="padding:12px;">
+    <div style="font-size:10px;color:#bbb;font-weight:900;text-transform:uppercase;margin-bottom:3px;">${cl(p.cat)}</div>
+    <h3 style="font-weight:800;color:#222;font-size:13px;margin-bottom:5px;line-height:1.3;">${p.name}</h3>
+    <div class="stars-y" style="margin-bottom:4px;">${st(p.stars)} <span style="color:#bbb;font-size:11px;">(${p.reviews})</span></div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+      <span class="pprice">${fp(p.price)}</span>${p.oldPrice?`<span class="pprice-old">${fp(p.oldPrice)}</span>`:''}
+    </div>
+    <button class="btn-wa" onclick='ow(${JSON.stringify(p)})'><i class="fab fa-whatsapp"></i> Commander</button>
+  </div>
+</div>`).join('');
+  renderPag();
+}
+
+function renderPag(){
+  const tot=Math.ceil(filtered.length/perPage);
+  const pag=document.getElementById('pag');
+  if(tot<=1){pag.innerHTML='';return;}
+  let h='';
+  if(curPage>1)h+=`<button class="pg-btn" onclick="gp(${curPage-1})"><i class="fas fa-chevron-left" style="font-size:11px;"></i></button>`;
+  for(let i=1;i<=tot;i++)h+=`<button class="pg-btn ${i===curPage?'cur':''}" onclick="gp(${i})">${i}</button>`;
+  if(curPage<tot)h+=`<button class="pg-btn" onclick="gp(${curPage+1})"><i class="fas fa-chevron-right" style="font-size:11px;"></i></button>`;
+  pag.innerHTML=h;
+}
+
+function gp(n){curPage=n;render();window.scrollTo(0,280);}
+function ow(p){const m=encodeURIComponent(`Bonjour AMYRA Shop ! 👋\n\nJe voudrais commander :\n🛍️ *${p.name}*\nPrix : ${fp(p.price)}\n\nMerci 😊`);window.open(`https://wa.me/2250748552524?text=${m}`,'_blank');}
+function tw(id,btn){const i=wl.indexOf(id);if(i>=0)wl.splice(i,1);else wl.push(id);localStorage.setItem('amyra_wl',JSON.stringify(wl));btn.innerHTML=`<i class="${wl.includes(id)?'fas':'far'} fa-heart" style="color:${wl.includes(id)?'var(--jaune)':'#bbb'};font-size:13px;"></i>`;document.getElementById('wc').textContent=wl.length;}
+function updPrice(v){curPriceMax=parseInt(v);document.getElementById('pmax-lbl').textContent=parseInt(v).toLocaleString('fr-FR')+' FCFA';applyFilters();}
+function updPriceM(v){curPriceMax=parseInt(v);document.getElementById('pmax-lbl-m').textContent=parseInt(v).toLocaleString('fr-FR')+' FCFA';applyFilters();}
+function selColor(c,el){curColor=c;document.querySelectorAll('.clr-dot').forEach(d=>d.classList.remove('sel'));el.classList.add('sel');applyFilters();}
+function selSize(s,el){curSize=s;document.querySelectorAll('#sz-btns .sz-btn').forEach(b=>b.classList.remove('sel'));el.classList.add('sel');applyFilters();}
+function selSizeM(s,el){curSize=s;document.querySelectorAll('#sz-btns-m .sz-btn').forEach(b=>b.classList.remove('sel'));el.classList.add('sel');applyFilters();}
+function resetAll(){
+  curCat='all';curColor='all';curSize='all';curPriceMax=100000;searchQ='';
+  document.querySelectorAll('input[name=cat]').forEach(r=>r.value==='all'&&(r.checked=true));
+  document.querySelectorAll('input[name=catm]').forEach(r=>r.value==='all'&&(r.checked=true));
+  document.querySelectorAll('.clr-dot').forEach(d=>{d.classList.remove('sel');if(d.dataset.c==='all')d.classList.add('sel');});
+  document.querySelectorAll('#sz-btns .sz-btn').forEach(b=>{b.classList.remove('sel');if(b.dataset.s==='all')b.classList.add('sel');});
+  document.querySelectorAll('#sz-btns-m .sz-btn').forEach(b=>{b.classList.remove('sel');if(b.dataset.s==='all')b.classList.add('sel');});
+  const pr=document.getElementById('price-range');if(pr)pr.value=100000;
+  const prm=document.getElementById('price-range-m');if(prm)prm.value=100000;
+  const pl=document.getElementById('pmax-lbl');if(pl)pl.textContent='100 000 FCFA';
+  const plm=document.getElementById('pmax-lbl-m');if(plm)plm.textContent='100 000 FCFA';
+  applyFilters();
+}
+function openMob(){document.getElementById('mob-overlay').classList.add('open');document.getElementById('mob-panel').classList.add('open');}
+function closeMob(){document.getElementById('mob-overlay').classList.remove('open');document.getElementById('mob-panel').classList.remove('open');}
+function toggleSearch(){document.getElementById('sbar').classList.toggle('hidden');}
+function applySearch(){const q=document.getElementById('sinp').value.trim();searchQ=q;applyFilters();}
+function init(){
+  const p=new URLSearchParams(window.location.search);
+  const cat=p.get('cat');const search=p.get('search');
+  if(cat&&cat!=='all'){
+    curCat=cat;
+    document.querySelectorAll('input[name=cat]').forEach(r=>{if(r.value===cat)r.checked=true;});
+    document.querySelectorAll('input[name=catm]').forEach(r=>{if(r.value===cat)r.checked=true;});
+  }
+  if(search){searchQ=search;if(document.getElementById('sinp'))document.getElementById('sinp').value=search;}
+  document.getElementById('wc').textContent=wl.length;
+  applyFilters();
+}
+init();
+</script>
+</body>
+</html>

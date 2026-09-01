@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AMYRA Shop – Style, Élégance & Confiance</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root{--jaune:#C8962A;--fuchsia:#8B6914;--orange:#A07020;--noir:#111111;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Nunito',sans-serif;background:#fff;overflow-x:hidden;}
+    .topbar{background:#1A1A1A;color:var(--jaune);font-size:12px;font-weight:800;text-align:center;padding:8px 16px;}
+    nav{background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.08);position:sticky;top:0;z-index:1000;}
+    .logo-text{font-family:'Playfair Display',serif;font-weight:900;font-size:1.3rem;color:#111;line-height:1.1;}
+    .logo-sub{font-size:9px;letter-spacing:3px;color:#999;font-weight:700;}
+    .nav-link{font-weight:700;font-size:14px;color:#333;text-decoration:none;transition:color .2s;}
+    .nav-link:hover,.nav-link.active{color:var(--jaune);}
+    .badge{background:var(--jaune);color:#fff;font-size:9px;font-weight:900;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:absolute;top:-7px;right:-7px;}
+    .logo-img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--jaune);flex-shrink:0;}
+    .logo-fallback{width:44px;height:44px;background:#111;border-radius:50%;border:2px solid var(--jaune);display:none;align-items:center;justify-content:center;flex-shrink:0;}
+    .hero{background:#fff;overflow:hidden;position:relative;}
+    .hero-bg-circle{position:absolute;border-radius:50%;pointer-events:none;}
+    .badge-pink{display:inline-block;background:var(--fuchsia);color:#fff;font-size:11px;font-weight:900;letter-spacing:2px;padding:4px 14px;border-radius:20px;}
+    .hero-h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.5rem);font-weight:900;line-height:1.1;color:#111;}
+    .hero-h1 .c-pink{color:var(--fuchsia);}
+    .hero-h1 .c-yellow{color:var(--jaune);}
+    .btn-yellow{background:var(--jaune);color:#fff;font-weight:900;padding:13px 28px;border-radius:8px;font-size:14px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;border:none;cursor:pointer;transition:all .25s;letter-spacing:.4px;}
+    .btn-yellow:hover{background:#a07820;transform:translateY(-2px);box-shadow:0 8px 24px rgba(200,150,42,.4);}
+    .trust-row{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;}
+    .trust-it{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#555;}
+    .trust-it i{color:var(--jaune);}
+    .av-bar{background:#fff;border-top:1px solid #f2f2f2;border-bottom:1px solid #f2f2f2;}
+    .av-icon-box{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .cat-wrap{background:#fafafa;padding:56px 0;}
+    .cat-circle{width:72px;height:72px;border-radius:50%;overflow:hidden;border:2.5px solid #eee;transition:border-color .25s,transform .25s;}
+    a.cat-a:hover .cat-circle{border-color:var(--jaune);transform:scale(1.06);}
+    a.cat-a{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;}
+    .cat-lbl{font-size:12px;font-weight:800;color:#333;}
+    .promo{border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(110deg,#1A1A1A 0%,#3D2E00 60%,#C8962A 100%);}
+    .promo::before{content:'';position:absolute;inset:0;background:url('https://i.postimg.cc/SQ1p6wXH/img-fond.jpg') center/cover;opacity:.15;}
+    .pcard{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 3px 18px rgba(0,0,0,.08);transition:transform .28s,box-shadow .28s;position:relative;}
+    .pcard:hover{transform:translateY(-6px);box-shadow:0 14px 40px rgba(0,0,0,.14);}
+    .pcard img{width:100%;height:210px;object-fit:cover;object-position:top center;}
+    .badge-new{background:var(--fuchsia);color:#fff;font-size:10px;font-weight:900;padding:3px 10px;border-radius:20px;position:absolute;top:10px;left:10px;}
+    .badge-promo{background:var(--orange);color:#fff;font-size:10px;font-weight:900;padding:3px 10px;border-radius:20px;position:absolute;top:10px;left:10px;}
+    .pprice{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--jaune);}
+    .pprice-old{font-size:.8rem;color:#bbb;text-decoration:line-through;}
+    .btn-wa{background:#25D366;color:#fff;font-weight:800;padding:9px;border-radius:8px;font-size:12px;display:flex;align-items:center;justify-content:center;gap:5px;border:none;cursor:pointer;width:100%;transition:background .2s;}
+    .btn-wa:hover{background:#1da851;}
+    .wbtn{position:absolute;top:10px;right:10px;width:32px;height:32px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.12);border:none;cursor:pointer;z-index:2;transition:all .2s;}
+    .wbtn:hover{background:var(--jaune);color:#fff;}
+    .stars-y{color:var(--jaune);font-size:12px;}
+    .slbl{font-size:11px;font-weight:900;letter-spacing:3px;color:var(--jaune);text-transform:uppercase;}
+    .stitle{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:900;color:#111;}
+    .sline{width:50px;height:4px;border-radius:4px;background:linear-gradient(90deg,#1A1A1A,var(--jaune));margin:10px 0 0;}
+    .wa-cta{background:#111;border-radius:18px;overflow:hidden;position:relative;}
+    .wa-cta::before{content:'';position:absolute;inset:0;background:url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCDQ1qJOu3IzogZtqfo-oLA6nHPH20HQY5kw&') center/cover;opacity:.08;}
+    footer{background:#111;color:#888;}
+    .fl{color:#888;font-size:13px;text-decoration:none;display:block;margin-bottom:5px;transition:color .2s;}
+    .fl:hover{color:var(--jaune);}
+    .sc{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;transition:all .2s;}
+    .sc:hover{background:var(--jaune);}
+    .waf{position:fixed;bottom:24px;right:24px;z-index:9999;width:54px;height:54px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;box-shadow:0 6px 28px rgba(37,211,102,.5);text-decoration:none;animation:wap 2.2s infinite;}
+    @keyframes wap{0%,100%{box-shadow:0 6px 28px rgba(37,211,102,.5)}50%{box-shadow:0 8px 40px rgba(37,211,102,.8)}}
+    .rv{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease;}
+    .rv.in{opacity:1;transform:none;}
+    ::-webkit-scrollbar{width:5px;}
+    ::-webkit-scrollbar-thumb{background:var(--jaune);border-radius:10px;}
+
+    /* ══════════ RESPONSIVE MOBILE ══════════ */
+    @media(max-width:768px){
+      nav{padding:10px 16px !important;}
+      #mob{padding:12px 16px 8px !important;}
+      #sbar{padding:10px 16px !important;}
+      .nav-desktop{display:none !important;}
+      .hero{padding:28px 16px 32px !important;}
+      .hero-grid{grid-template-columns:1fr !important;gap:28px !important;}
+      .hero-img-wrap{height:280px !important;}
+      .hero-h1{font-size:2rem !important;}
+      .av-bar{padding:14px 16px !important;}
+      .av-grid{grid-template-columns:1fr 1fr !important;gap:14px !important;}
+      .cat-wrap{padding:32px 0 !important;}
+      .cat-inner{padding:0 12px !important;}
+      .cat-grid{grid-template-columns:repeat(4,1fr) !important;gap:10px !important;}
+      .cat-circle{width:56px !important;height:56px !important;}
+      .promo-wrap{padding:0 16px 36px !important;}
+      .promo-grid{grid-template-columns:1fr !important;min-height:auto !important;}
+      .promo-img{display:none !important;}
+      .promo-badge-wrap{display:none !important;}
+      .promo-text{padding:28px 20px !important;}
+      .prod-section{padding:20px 16px 48px !important;}
+      .prod-grid{grid-template-columns:1fr 1fr !important;gap:12px !important;}
+      .pcard img{height:160px !important;}
+      .wa-cta-wrap{padding:0 16px 40px !important;}
+      .wa-cta-grid{grid-template-columns:1fr !important;}
+      .wa-cta-img{display:none !important;}
+      .wa-cta-text{padding:28px 20px !important;}
+      footer{padding:32px 16px 20px !important;}
+      .footer-grid{grid-template-columns:1fr 1fr !important;gap:24px !important;}
+    }
+    @media(max-width:420px){
+      .av-grid{grid-template-columns:1fr !important;}
+      .prod-grid{grid-template-columns:1fr 1fr !important;}
+      .footer-grid{grid-template-columns:1fr !important;}
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar">🚚 Livraison rapide partout en Côte d'Ivoire 🛵</div>
+
+<nav style="padding:10px 40px;">
+  <div style="max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;">
+    <a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+      <!-- ✅ LOGO — remplace l'URL par le chemin de ton fichier si besoin -->
+      <img src="https://i.postimg.cc/76s54gkL/logo-Amyrashop.jpg" alt="AMYRA Shop" class="logo-img"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+      <div class="logo-fallback">
+        <i class="fas fa-crown" style="color:var(--jaune);font-size:14px;"></i>
+      </div>
+      <div><div class="logo-text">AMYRA</div><div class="logo-sub">Shop</div></div>
+    </a>
+    <div class="nav-desktop hidden md:flex" style="gap:40px;">
+      <a href="index.html" class="nav-link active">Accueil</a>
+      <a href="catalogue.html" class="nav-link">Tous les produits</a>
+      <a href="apropos.html" class="nav-link">À propos & Contact</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:16px;">
+      <button onclick="toggleSearch()" style="background:none;border:none;cursor:pointer;font-size:18px;color:#555;"><i class="fas fa-search"></i></button>
+      <a href="catalogue.html" style="position:relative;"><i class="far fa-heart" style="font-size:18px;color:#555;"></i><span class="badge" id="wc">0</span></a>
+      <a href="catalogue.html" style="position:relative;"><i class="fas fa-shopping-bag" style="font-size:18px;color:#555;"></i><span class="badge" id="cc">0</span></a>
+      <button onclick="document.getElementById('mob').classList.toggle('hidden')" class="md:hidden" style="background:none;border:none;cursor:pointer;font-size:18px;color:#555;"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+  <div id="mob" class="hidden" style="padding:14px 40px 10px;border-top:1px solid #f2f2f2;margin-top:8px;">
+    <a href="index.html" style="display:block;padding:10px 0;font-weight:700;color:var(--jaune);text-decoration:none;border-bottom:1px solid #f5f5f5;">Accueil</a>
+    <a href="catalogue.html" style="display:block;padding:10px 0;font-weight:700;color:#333;text-decoration:none;border-bottom:1px solid #f5f5f5;">Tous les produits</a>
+    <a href="apropos.html" style="display:block;padding:10px 0;font-weight:700;color:#333;text-decoration:none;">À propos & Contact</a>
+  </div>
+  <div id="sbar" class="hidden" style="padding:10px 40px;border-top:1px solid #f2f2f2;">
+    <div style="max-width:400px;margin:0 auto;display:flex;gap:8px;">
+      <input id="sinp" type="text" placeholder="Rechercher..." style="flex:1;border:2px solid #c8962a;border-radius:50px;padding:8px 16px;font-size:13px;outline:none;font-family:'Nunito',sans-serif;" onkeydown="if(event.key==='Enter')goS()"/>
+      <button onclick="goS()" style="background:#1A1A1A;color:var(--jaune);border:none;border-radius:50px;padding:8px 18px;font-weight:700;cursor:pointer;font-size:13px;">Chercher</button>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" style="padding:50px 40px 40px;">
+  <div class="hero-bg-circle" style="width:420px;height:420px;background:radial-gradient(circle,rgba(200,150,42,.15),transparent 70%);top:-100px;right:-80px;"></div>
+  <div class="hero-bg-circle" style="width:280px;height:280px;background:radial-gradient(circle,rgba(26,26,26,.08),transparent 70%);bottom:-60px;left:-50px;"></div>
+  <div style="position:absolute;width:14px;height:14px;border-radius:50%;background:var(--jaune);opacity:.5;top:65px;right:44%;"></div>
+  <div style="position:absolute;width:20px;height:20px;border-radius:50%;background:#1A1A1A;opacity:.3;bottom:80px;left:46%;"></div>
+  <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;position:relative;z-index:1;" class="hero-grid">
+    <div class="rv">
+      <span class="badge-pink">AMYRA SHOP</span>
+      <h1 class="hero-h1" style="margin-top:14px;">Style, Élégance<br/><span class="c-pink">Et <span class="c-yellow">Confiance</span></span></h1>
+      <p style="color:#666;font-size:15px;margin-top:14px;margin-bottom:24px;line-height:1.7;max-width:420px;">Découvrez nos collections tendance pour <strong>Homme</strong>, <strong>Femme</strong> et bien plus encore.</p>
+      <a href="catalogue.html" class="btn-yellow">DÉCOUVRIR LES PRODUITS <i class="fas fa-arrow-right"></i></a>
+      <div class="trust-row">
+        <div class="trust-it"><i class="fas fa-check-circle"></i> Produits de qualité</div>
+        <div class="trust-it"><i class="fas fa-check-circle"></i> Meilleurs prix</div>
+        <div class="trust-it"><i class="fas fa-check-circle"></i> Satisfaction garantie</div>
+      </div>
+    </div>
+    <div class="rv" style="transition-delay:.15s;">
+      <div class="hero-img-wrap" style="position:relative;border-radius:20px;overflow:hidden;height:420px;box-shadow:0 24px 64px rgba(200,150,42,.22);">
+        <img src="https://i.postimg.cc/SQ1p6wXH/img-fond.jpg" alt="Fashion" style="width:100%;height:100%;object-fit:cover;object-position:top center;"/>
+        <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 60%,rgba(255,255,255,.3));"></div>
+        <div style="position:absolute;top:18px;right:18px;background:var(--jaune);color:#111;font-weight:900;padding:8px 18px;border-radius:50px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.15);">JUSQU'À <span style="font-family:'Playfair Display',serif;font-size:1.3rem;"> -30%</span></div>
+        <div style="position:absolute;bottom:18px;left:18px;background:#1A1A1A;color:var(--jaune);font-weight:900;padding:6px 16px;border-radius:50px;font-size:12px;">🔥 NOUVELLE COLLECTION</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="av-bar" style="padding:18px 40px;">
+  <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;" class="av-grid">
+    <div style="display:flex;align-items:center;gap:12px;"><div class="av-icon-box" style="background:#f5edd8;"><i class="fas fa-truck" style="color:var(--jaune);font-size:18px;"></i></div><div><div style="font-weight:800;font-size:13px;color:#222;">Livraison rapide</div><div style="font-size:11px;color:#888;">Partout en Côte d'Ivoire</div></div></div>
+    <div style="display:flex;align-items:center;gap:12px;"><div class="av-icon-box" style="background:#fffbe6;"><i class="fas fa-mobile-alt" style="color:#c8a000;font-size:18px;"></i></div><div><div style="font-weight:800;font-size:13px;color:#222;">Paiement à la livraison</div><div style="font-size:11px;color:#888;">Commandez via WhatsApp</div></div></div>
+    <div style="display:flex;align-items:center;gap:12px;"><div class="av-icon-box" style="background:#f0fdf4;"><i class="fas fa-headset" style="color:#15803d;font-size:18px;"></i></div><div><div style="font-weight:800;font-size:13px;color:#222;">Service client 7j/7</div><div style="font-size:11px;color:#888;">Nous sommes là pour vous</div></div></div>
+    <div style="display:flex;align-items:center;gap:12px;"><div class="av-icon-box" style="background:#eff6ff;"><i class="fas fa-shield-alt" style="color:#1d4ed8;font-size:18px;"></i></div><div><div style="font-weight:800;font-size:13px;color:#222;">Achats sécurisés</div><div style="font-size:11px;color:#888;">Qualité garantie</div></div></div>
+  </div>
+</div>
+
+<section class="cat-wrap">
+  <div style="max-width:1200px;margin:0 auto;padding:0 40px;" class="cat-inner">
+    <div style="text-align:center;margin-bottom:32px;" class="rv">
+      <div class="slbl">NOS CATÉGORIES</div>
+      <h2 class="stitle" style="margin-top:4px;">Choisissez votre style</h2>
+      <div class="sline" style="margin:10px auto 0;"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(8,1fr);gap:16px;" class="rv cat-grid">
+      <a href="catalogue.html?cat=homme" class="cat-a"><div class="cat-circle"><img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=150&q=80" alt="Homme" style="width:100%;height:100%;object-fit:cover;"/></div><span class="cat-lbl">Homme</span></a>
+      <a href="catalogue.html?cat=femme" class="cat-a"><div class="cat-circle"><img src="https://i.postimg.cc/sxvPpFkQ/img-amyra.jpg" alt="Femme" style="width:100%;height:100%;object-fit:cover;"/></div><span class="cat-lbl">Femme</span></a>
+      <a href="catalogue.html?cat=tshirt" class="cat-a"><div class="cat-circle"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=150&q=80" alt="Tee-shirts" style="width:100%;height:100%;object-fit:cover;"/></div><span class="cat-lbl">Tee-shirts</span></a>
+      <a href="catalogue.html?cat=jeans" class="cat-a"><div class="cat-circle"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBNKO6M88KRAukdjyHvzYSPCQUj0NSOguaRA&s" alt="Jeans" style="width:100%;height:100%;object-fit:cover;"/></div><span class="cat-lbl">Jeans</span></a>
+      <a href="catalogue.html?cat=chaussures" class="cat-a"><div class="cat-circle"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTASJ3fiukhDbtC2vQTtEzU_gBd2lbwyC2yQ&s" alt="Chaussures" style="width:100%;height:100%;object-fit:cover;"/></div><span class="cat-lbl">Chaussures</span></a>
+      <a href="catalogue.html?cat=sacs" class="cat-a"><div class="cat-circle"><img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=150&q=80" alt="Sacs" style="width:100%;height:100%;object-fit:cover;"/></div><span class="cat-lbl">Sacs à main</span></a>
+      <a href="catalogue.html?cat=parfums" class="cat-a"><div class="cat-circle"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVjqjDh8dblnevMHG9e1loDxjNIJH7A6Mifw&s" alt="Parfums" style="width:100%;height:100%;object-fit:cover;"/></div><span class="cat-lbl">Parfums</span></a>
+      <a href="catalogue.html?cat=bijoux" class="cat-a"><div class="cat-circle"><img src="https://www.cdiscount.com/pdt2/1/2/4/1/700x700/auc2009885311124/rw/argent-inlay-zircon-collier-pendentif-bijoux-en-ar.jpg" alt="Bijoux" style="width:100%;height:100%;object-fit:cover;"/></div><span class="cat-lbl">Bijoux</span></a>
+    </div>
+  </div>
+</section>
+
+<section style="padding:0 40px 56px;" class="promo-wrap">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="promo rv promo-grid" style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:200px;">
+      <div class="promo-text" style="position:relative;z-index:1;padding:36px 40px;">
+        <div style="color:rgba(255,255,255,.8);font-size:10px;font-weight:900;letter-spacing:3px;margin-bottom:6px;">NOUVELLE COLLECTION</div>
+        <div style="font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:900;color:#fff;line-height:1.05;">ÉTÉ 2026</div>
+        <p style="color:rgba(255,255,255,.85);margin-top:8px;font-size:14px;">Des looks qui vous mettent en valeur</p>
+        <a href="catalogue.html" style="display:inline-block;margin-top:20px;background:#fff;color:#111;font-weight:900;padding:10px 22px;border-radius:8px;font-size:13px;text-decoration:none;" onmouseover="this.style.background='var(--jaune)'" onmouseout="this.style.background='#fff'">VOIR LA COLLECTION</a>
+      </div>
+      <div class="promo-img" style="position:relative;z-index:1;height:200px;width:200px;overflow:hidden;">
+        <img src="https://i.postimg.cc/Fz8XgLKV/baner.jpg" alt="Model" style="width:100%;height:100%;object-fit:cover;object-position:top;"/>
+      </div>
+      <div class="promo-badge-wrap" style="position:relative;z-index:1;display:flex;justify-content:center;align-items:center;padding:36px;">
+        <div style="background:var(--jaune);border-radius:50%;width:120px;height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;box-shadow:0 8px 30px rgba(0,0,0,.2);">
+          <span style="font-size:10px;letter-spacing:1px;color:#111;">JUSQU'À</span>
+          <span style="font-family:'Playfair Display',serif;font-size:2.5rem;color:#111;line-height:1;">-30%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fafafa;padding:20px 40px 64px;" class="prod-section">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:28px;" class="rv">
+      <div>
+        <div class="slbl">PRODUITS POPULAIRES</div>
+        <h2 class="stitle" style="margin-top:4px;">Nos coups de cœur</h2>
+        <div class="sline"></div>
+      </div>
+      <a href="catalogue.html" style="color:var(--jaune);font-weight:700;font-size:13px;text-decoration:none;display:flex;align-items:center;gap:5px;">Voir tout <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div id="pgrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;" class="rv prod-grid"></div>
+    <div style="text-align:center;margin-top:36px;" class="rv">
+      <a href="catalogue.html" class="btn-yellow"><i class="fas fa-th-large"></i> VOIR TOUS LES PRODUITS</a>
+    </div>
+  </div>
+</section>
+
+<section style="padding:0 40px 56px;" class="wa-cta-wrap">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="wa-cta rv wa-cta-grid" style="display:grid;grid-template-columns:1fr auto;align-items:center;">
+      <div class="wa-cta-text" style="position:relative;z-index:1;padding:48px 50px;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+          <div style="width:48px;height:48px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;"><i class="fab fa-whatsapp" style="color:#fff;font-size:24px;"></i></div>
+          <span style="font-size:13px;font-weight:900;color:#aaa;letter-spacing:1px;">COMMANDE FACILE</span>
+        </div>
+        <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.5rem,2.5vw,2rem);font-weight:900;color:#fff;margin-bottom:8px;">Commandez facilement<br/>sur WhatsApp</h2>
+        <p style="color:#777;font-size:14px;line-height:1.7;margin-bottom:24px;">Cliquez sur le bouton pour passer votre commande maintenant.<br/>Qualité, style et satisfaction garantis.</p>
+        <a href="https://wa.me/2250748552524?text=Bonjour AMYRA Shop ! Je voudrais commander 😊" target="_blank" style="display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#fff;font-weight:900;padding:14px 30px;border-radius:50px;font-size:14px;text-decoration:none;" onmouseover="this.style.background='#1da851'" onmouseout="this.style.background='#25D366'">
+          <i class="fab fa-whatsapp" style="font-size:22px;"></i> COMMANDER SUR WHATSAPP
+        </a>
+      </div>
+      <div class="wa-cta-img" style="position:relative;z-index:1;width:280px;height:260px;overflow:hidden;">
+        <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=500&q=80" alt="Shopping woman" style="width:100%;height:100%;object-fit:cover;object-position:top;"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer style="padding:48px 40px 28px;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="display:grid;grid-template-columns:1.4fr 1fr 1.2fr 1.2fr;gap:40px;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.08);" class="footer-grid">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <!-- ✅ LOGO FOOTER -->
+          <img src="https://i.postimg.cc/76s54gkL/logo-Amyrashop.jpg" alt="AMYRA Shop" style="width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--jaune);"/>
+          <div><div style="font-family:'Playfair Display',serif;font-weight:900;color:#fff;font-size:1.15rem;">AMYRA</div><div style="font-size:8px;letter-spacing:3px;color:#666;">Shop</div></div>
+        </div>
+        <p style="font-size:13px;line-height:1.7;color:#777;margin-bottom:14px;">Votre destination mode et lifestyle.<br/>Qualité, style et satisfaction garantis.</p>
+        <div style="display:flex;gap:8px;">
+          <a href="https://www.facebook.com/share/1a6JHiUw52/" class="sc"><i class="fab fa-facebook"></i></a>
+          <a href="https://wa.me/2250748552524" class="sc" style="background:#25D366;"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 style="color:#fff;font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;">LIENS RAPIDES</h4>
+        <a href="index.html" class="fl">Accueil</a>
+        <a href="catalogue.html" class="fl">Tous les produits</a>
+        <a href="apropos.html" class="fl">À propos & Contact</a>
+      </div>
+      <div>
+        <h4 style="color:#fff;font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;">CATÉGORIES</h4>
+        <a href="catalogue.html?cat=homme" class="fl">Homme</a>
+        <a href="catalogue.html?cat=femme" class="fl">Femme</a>
+        <a href="catalogue.html?cat=tshirt" class="fl">Tee-shirts</a>
+        <a href="catalogue.html?cat=jeans" class="fl">Jeans</a>
+        <a href="catalogue.html?cat=chaussures" class="fl">Chaussures</a>
+        <a href="catalogue.html?cat=sacs" class="fl">Sacs à main</a>
+        <a href="catalogue.html?cat=parfums" class="fl">Parfums</a>
+        <a href="catalogue.html?cat=bijoux" class="fl">Bijoux</a>
+      </div>
+      <div>
+        <h4 style="color:#fff;font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;">CONTACT</h4>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;">
+          <div style="display:flex;align-items:center;gap:8px;"><i class="fab fa-whatsapp" style="color:#25D366;"></i> +225 07 48 55 25 24</div>
+          <div style="display:flex;align-items:center;gap:8px;"><i class="fas fa-envelope" style="color:var(--jaune);"></i> shopamyra2023@gmail.com</div>
+          <div style="display:flex;align-items:center;gap:8px;"><i class="fas fa-map-marker-alt" style="color:var(--jaune);"></i> Abidjan, Yopougon, Côte d'Ivoire</div>
+          <div style="display:flex;align-items:center;gap:8px;"><i class="fas fa-clock" style="color:#60a5fa;"></i> Lun – Dim : 8h00 – 20h00</div>
+        </div>
+      </div>
+    </div>
+    <div style="padding-top:20px;text-align:center;font-size:13px;color:#444;">© 2026 AMYRA Shop. Tous droits réservés.</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/2250748552524?text=Bonjour !" target="_blank" class="waf"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+const PRODUCTS=[
+  {id:1,name:"Montre Luxe",cat:"bijoux",price:25000,oldPrice:null,img:"https://i.pinimg.com/736x/db/9b/1a/db9b1a46bacf0ea2e1bac5d650709013.jpg",badge:null,stars:4.5,reviews:23},
+  {id:2,name:"Sac à Main Chic",cat:"sacs",price:18000,oldPrice:22000,img:"https://i1-e.pinimg.com/1200x/8f/c0/69/8fc069be820c3f2560c256bb1627b39c.jpg",badge:"PROMO",stars:4.8,reviews:41},
+  {id:3,name:"Parfum Élégance",cat:"parfums",price:15000,oldPrice:null,img:"https://i1-e.pinimg.com/1200x/9a/12/60/9a12602d26f09c411da4bb7264fc6c2f.jpg",badge:"NEW",stars:4.9,reviews:38},
+  {id:4,name:"Baskets",cat:"chaussures",price:22000,oldPrice:28000,img:"https://i1-e.pinimg.com/736x/1c/7a/ed/1c7aedae907675647abdefecb50821eb.jpg",badge:"PROMO",stars:4.7,reviews:56},
+  {id:5,name:"Robe Femme Élégante",cat:"femme",price:12000,oldPrice:null,img:"https://i.postimg.cc/mZwvbKNh/robe-femme.jpg",badge:"NEW",stars:5,reviews:33},
+  {id:6,name:"Chemise Homme",cat:"homme",price:14000,oldPrice:null,img:"https://i1-e.pinimg.com/1200x/5f/aa/70/5faa70fd7a870bfa4b3bdc814593a45b.jpg",badge:null,stars:4.4,reviews:20},
+  {id:7,name:"Jean Slim Fit",cat:"jeans",price:15000,oldPrice:null,img:"https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&q=80",badge:"NEW",stars:4.5,reviews:30},
+  {id:8,name:"Collier Doré",cat:"bijoux",price:8500,oldPrice:null,img:"https://i1-e.pinimg.com/1200x/e3/56/7f/e3567f5d3beb8afc5fdfbbd33bba9209.jpg",badge:null,stars:4.6,reviews:22},
+];
+function fp(p){return p.toLocaleString('fr-FR')+' FCFA';}
+function st(n){return '★'.repeat(Math.floor(n))+'☆'.repeat(5-Math.floor(n));}
+function ow(p){const m=encodeURIComponent(`Bonjour AMYRA Shop ! 👋\n\nJe voudrais commander :\n🛍️ *${p.name}*\nPrix : ${fp(p.price)}\n\nMerci 😊`);window.open(`https://wa.me/2250748552524?text=${m}`,'_blank');}
+let wl=JSON.parse(localStorage.getItem('amyra_wl')||'[]');
+function tw(id,btn){const i=wl.indexOf(id);if(i>=0)wl.splice(i,1);else wl.push(id);localStorage.setItem('amyra_wl',JSON.stringify(wl));btn.innerHTML=`<i class="${wl.includes(id)?'fas':'far'} fa-heart" style="color:${wl.includes(id)?'var(--jaune)':'#bbb'};"></i>`;document.getElementById('wc').textContent=wl.length;}
+document.getElementById('pgrid').innerHTML=PRODUCTS.map(p=>`
+<div class="pcard">
+  <div style="position:relative;">
+    <img src="${p.img}" alt="${p.name}" style="width:100%;height:210px;object-fit:cover;object-position:top center;"/>
+    ${p.badge==='NEW'?'<span class="badge-new">NOUVEAU</span>':p.badge==='PROMO'?'<span class="badge-promo">PROMO</span>':''}
+    <button class="wbtn" onclick="tw(${p.id},this)"><i class="${wl.includes(p.id)?'fas':'far'} fa-heart" style="color:${wl.includes(p.id)?'var(--jaune)':'#bbb'};font-size:13px;"></i></button>
+  </div>
+  <div style="padding:12px;">
+    <div style="font-size:11px;color:#bbb;font-weight:800;text-transform:uppercase;margin-bottom:3px;">${p.cat}</div>
+    <h3 style="font-weight:800;color:#222;font-size:14px;margin-bottom:5px;">${p.name}</h3>
+    <div class="stars-y" style="margin-bottom:5px;">${st(p.stars)} <span style="color:#bbb;font-size:11px;">(${p.reviews})</span></div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+      <span class="pprice">${fp(p.price)}</span>
+      ${p.oldPrice?`<span class="pprice-old">${fp(p.oldPrice)}</span>`:''}
+    </div>
+    <button class="btn-wa" onclick='ow(${JSON.stringify(p)})'><i class="fab fa-whatsapp"></i> Commander</button>
+  </div>
+</div>`).join('');
+document.getElementById('wc').textContent=wl.length;
+function toggleSearch(){document.getElementById('sbar').classList.toggle('hidden');}
+function goS(){const q=document.getElementById('sinp').value.trim();if(q)window.location.href=`catalogue.html?search=${encodeURIComponent(q)}`;}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
