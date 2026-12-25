@@ -1,0 +1,25 @@
+MISE A JOUR AMYRA SHOP : panel admin, formulaire de commande, bouton +, logo AMYRA SHOP anime
+
+CONTENU : css/amyra-extras.css, js/amyra-extras.js, js/config.js, js/firebase.js, admin.html, firestore.rules
+Tes pages index.html, catalogue.html et apropos.html ne sont PAS dans ce zip : tu les gardes telles quelles et tu y ajoutes 2 lignes (etape 2).
+
+1) AJOUTER LES FICHIERS SUR GITHUB (Netlify met le site a jour tout seul)
+- Depuis un ordinateur : dezippe, ouvre ton depot GitHub > Add file > Upload files > glisse les dossiers css et js et le fichier admin.html > Commit changes. (Les dossiers css et js du zip s'ajoutent a ceux de ton site, rien n'est supprime.)
+- Depuis le telephone : Add file > Create new file > dans le nom, tape js/amyra-extras.js (le / cree le dossier), colle le contenu du fichier, Commit. Recommence pour css/amyra-extras.css, js/config.js, js/firebase.js et admin.html.
+
+2) AJOUTER 2 LIGNES DANS CHACUNE DE TES 3 PAGES
+Sur GitHub, ouvre la page (index.html, catalogue.html, apropos.html), clique sur le crayon, puis :
+- juste avant </head> ajoute :   <link rel="stylesheet" href="css/amyra-extras.css">
+- juste avant </body> ajoute :   <script type="module" src="js/amyra-extras.js"></script>
+Puis Commit changes.
+
+3) CONFIGURER FIREBASE (une seule fois)
+- console.firebase.google.com > cree un projet > ajoute une application Web > copie les cles (apiKey, authDomain, projectId, appId) dans js/config.js.
+- Build > Firestore Database > cree la base ; onglet Regles : colle le contenu de firestore.rules > Publier.
+- Build > Authentication > Sign-in method : active E-mail/Mot de passe ; onglet Users : ajoute ton e-mail et ton mot de passe (c'est ton compte admin).
+- Authentication > Settings > Authorized domains : ajoute ton adresse Netlify (xxxx.netlify.app) et ton domaine si tu en as un.
+- Dans js/config.js, regle aussi tes frais de livraison (fees), la livraison gratuite (freeFrom) et le texte du paiement (pay).
+
+4) VERIFIER
+Apres 1 a 2 minutes, Netlify a redeploye (onglet Deploys). Ouvre ton-site.netlify.app/admin.html, connecte-toi, clique sur "Importer les produits de l'ancien site", puis modifie les produits et leurs photos.
+Tant que Firebase n'est pas rempli dans config.js, le site fonctionne comme avant avec les produits ecrits dans tes pages.
